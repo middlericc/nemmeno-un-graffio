@@ -1,0 +1,54 @@
+.pugno { position: relative; height: 100vh; height: 100svh; min-height: 340px; max-height: 1300px; margin-top: var(--fiato); overflow: hidden; overflow: clip; background: #8fb4cf; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; isolation: isolate; }
+.pugno img { -webkit-user-drag: none; pointer-events: none; max-width: none; }
+.pugno .fondale, .pugno .finale > .piano { position: absolute; left: 0; top: 0; width: auto; transform-origin: 0 0; will-change: transform; }
+.pugno .china { opacity: 0; }
+.pugno canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+.pugno .gelo { position: absolute; inset: 0; z-index: 3; background: #5b6a74; mix-blend-mode: saturation; opacity: .62; pointer-events: none; display: none; }
+.pugno.fermo .gelo, .pugno.schiocca .gelo { display: block; }
+.pugno .ombra { position: absolute; inset: 55% 0 0; z-index: 4; background: linear-gradient(transparent, rgba(11, 12, 13, .72)); pointer-events: none; }
+.pugno.colpo .ombra, .pugno.scoppio .ombra { opacity: 0; }
+.pugno .presa { position: absolute; left: 0; top: 0; z-index: 5; will-change: transform; }
+.pugno .duro { position: absolute; left: 0; top: 0; width: 100%; height: 100%; padding: 0; display: block; touch-action: manipulation; will-change: transform; }
+.pugno .duro img { width: 100%; height: 100%; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .45)); }
+.pugno .duro::after { content: ""; position: absolute; inset: -14% -40% 0; }
+.pugno .duro:focus-visible { outline-offset: 10px; }
+.pugno .unghia { position: absolute; width: 104%; z-index: 1; will-change: transform; }
+.pugno .sinistra { left: -86%; top: 41%; transform-origin: 20% 100%; }
+.pugno .destra { left: 82%; top: 41%; transform-origin: 80% 100%; }
+.pugno .destra img { transform: scaleX(-1); }
+.pugno .tasto { position: absolute; left: 32.7%; top: 33.1%; width: 27%; aspect-ratio: 1; margin: -13.5% 0 0 -13.5%; border-radius: 50%; opacity: 0; pointer-events: none; }
+.pugno.arriva .tasto { animation: chiama 1s 1.3s ease-out infinite; }
+@keyframes chiama { 0% { opacity: 1; box-shadow: 0 0 0 0 #ff2a2a, 0 0 26px 10px rgba(255, 60, 50, .95); } 70%, 100% { opacity: 0; box-shadow: 0 0 0 30px rgba(255, 50, 40, 0), 0 0 40px 34px rgba(255, 60, 50, 0); } }
+.pugno.fermo .tasto { opacity: 1; box-shadow: inset 0 0 14px 4px rgba(255, 220, 200, .9), 0 0 34px 12px rgba(255, 50, 40, .85); }
+.pugno .striscia { position: absolute; inset: 0; z-index: 4; background: var(--giallo); visibility: hidden; pointer-events: none; }
+.pugno .finale { position: absolute; inset: 0; z-index: 4; opacity: 0; pointer-events: none; overflow: hidden; }
+.pugno.cade .finale, .pugno.fine .finale { opacity: 1; }
+.pugno.scoppio canvas, .pugno.cade canvas { z-index: 6; }
+.pugno .finale .cadente, .pugno .finale .unghie { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.pugno .finale .cadente { transform-origin: 50% 50%; }
+.pugno .detto { position: absolute; z-index: 7; left: var(--lato); bottom: clamp(26px, 5vh, 60px); max-width: 7.4em; font-size: clamp(44px, 6.4vw, 118px); font-weight: 700; letter-spacing: -.035em; line-height: .88; text-transform: uppercase; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .45); text-wrap: balance; pointer-events: none; }
+.pugno .detto.entra { animation: batti .22s cubic-bezier(.2, 1.5, .4, 1); }
+@keyframes batti { from { transform: scale(1.22); opacity: 0; } }
+.pugno.schiocca .detto, .pugno.colpo .detto, .pugno.scoppio .detto { visibility: hidden; }
+.pugno .ancora { position: absolute; z-index: 7; right: var(--lato); bottom: clamp(26px, 5vh, 60px); width: 56px; height: 56px; border-radius: 50%; background: var(--giallo); color: var(--nero); display: grid; place-items: center; visibility: hidden; }
+.pugno .ancora svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.pugno.fine .ancora { visibility: visible; }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .pugno .ombra { inset: 0 0 58%; background: linear-gradient(rgba(11, 12, 13, .55), transparent); }
+  .pugno.cade .ombra, .pugno.fine .ombra { inset: 55% 0 0; background: linear-gradient(transparent, rgba(11, 12, 13, .8)); }
+  .pugno .detto { bottom: auto; top: 22px; font-size: 13.2vw; max-width: 5.6em; }
+  .pugno.cade .detto, .pugno.fine .detto { top: auto; bottom: 28px; }
+}
+.china-copertina { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.tela .colpetto { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.tela.parte .lancio { animation: vola .3s .55s cubic-bezier(.3, 0, .9, .7) both; }
+.tela.parte .scia { animation: scia .3s .55s cubic-bezier(.3, 0, .9, .7) both; }
+.tela.parte .china-copertina, .tela.parte .colpetto { animation: china .26s .84s steps(1); }
+@keyframes vola { from { left: 35%; top: 49%; transform: translate(-50%, -50%) rotate(-300deg) scale(1.7); opacity: 0; } 12% { opacity: 1; } }
+@keyframes scia { from { clip-path: inset(0 66% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes china { 0% { visibility: visible; } 100% { visibility: hidden; } }
+.ferma { display: inline-flex; align-items: center; gap: 12px; padding: 6px 4px; font-weight: 600; white-space: nowrap; }
+.ferma i { width: 42px; height: 42px; border-radius: 50%; background: #e01f26; border: 3px solid #d9dadc; display: grid; place-items: center; box-shadow: 0 3px 0 #000, 0 0 0 1px #000; transition: transform .08s; }
+.ferma i::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 3px solid #fff; }
+.ferma:active i { transform: translateY(3px); }
+@media (hover: hover) { .ferma:hover i { transform: translateY(2px); } }

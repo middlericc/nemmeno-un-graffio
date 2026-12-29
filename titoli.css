@@ -1,0 +1,39 @@
+@font-face { font-family: Anton; src: url(font/anton.woff2) format("woff2"); font-display: block; }
+:root { --titolo: Anton, Impact, sans-serif; --peso: 400; --passo: 0; --riga: .98; --forma: uppercase; --taglio: .17em; }
+h1, h2, h3, #moodboard h3, .pugno .detto, .davvero strong, .davvero b, .lettura p::before, .come li::before {
+  font-family: var(--titolo); font-weight: var(--peso); letter-spacing: var(--passo); line-height: var(--riga); text-transform: var(--forma);
+}
+h1, h2 { font-size: 12vw; }
+h3 { line-height: 1.06; }
+.riga { display: block; width: max-content; max-width: none; white-space: nowrap; line-height: var(--riga); }
+.lettura p::before { font-size: clamp(96px, 15vw, 290px); line-height: .92; color: var(--nero); }
+.davvero strong { font-size: clamp(56px, 7.1vw, 136px); letter-spacing: 0; line-height: 1; text-transform: none; }
+.pugno .detto { font-size: calc(var(--detto, 1) * min(9.4vw, 17svh)); max-width: 4.75em; line-height: .98; }
+.film#film h2 { margin-bottom: calc(-1 * var(--taglio-film, 2vw)); }
+.apertura h1 { color: #fff; }
+.tela h1 { position: absolute; left: var(--lato); right: var(--lato); top: calc(max(3.6vw, 48px) - var(--cielo)); }
+.chiusura .riga { line-height: 1.14; }
+.tela h1 { z-index: 1; }
+.tela .sagome { z-index: 2; }
+.tela .scia, .tela .lancio { z-index: 3; }
+.tela .china-copertina { box-shadow: 0 -20vw 0 #ececec, 0 -66vw 0 #ececec; }
+.tela.parte h1 { animation: inchiostro .26s .84s steps(1); }
+.tela.parte .sagome { animation: spento .26s .84s steps(1); }
+@keyframes inchiostro { 0% { color: var(--nero); } 100% { color: #fff; } }
+@keyframes spento { 0% { visibility: hidden; } 100% { visibility: visible; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main h2 .riga, .chiusura .riga { animation: entra linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    main h2 .riga:nth-of-type(even), .chiusura .riga:nth-of-type(even) { --da: -16vw; }
+    main .colonne h2:first-child .riga { --da: -16vw; }
+    .chiusura .riga { animation-range: entry 0% entry 110%; }
+    @keyframes entra { from { translate: var(--da, 16vw) 0; } to { translate: 0 0; } }
+  }
+}
+@media (max-width: 760px) {
+  .tela h1 { left: 16px; right: calc(8.1% + 16px); top: auto; bottom: 88%; }
+  .pugno .detto { font-size: calc(var(--detto, 1) * 18vw); }
+  .davvero strong { font-size: 15vw; }
+  .lettura p::before { font-size: 25vw; }
+  .lettura p:nth-child(3)::before { font-size: 20.5vw; }
+}
